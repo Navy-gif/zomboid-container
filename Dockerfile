@@ -4,10 +4,8 @@ WORKDIR /gameserver
 # Volume for the saves, config and database files
 VOLUME ["/gameserver/Zomboid"]
 
-# Install steam dependency
-RUN apt-get update && apt-get -y install libsdl2-2.0
 # Install game server from steam
-RUN steamcmd +force_install_dir /gameserver/PZServer +login anonymous +app_update 380870 validate +quit
+RUN steamcmd +force_install_dir /gameserver/PZServer +login anonymous +app_update 380870 -beta unstable validate +quit
 
 # Has the JVM start args for easier customisation -- Only thing I've modified is the Duser.home argument to house it in the /gameserver directory
 # Could also bind this with -v /path/to/ProjectZomboid64.json:/gameserver/PZServer/ProjectZomboid64.json instead of copying
