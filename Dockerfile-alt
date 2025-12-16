@@ -6,8 +6,6 @@ VOLUME [ "/gameserver/Zomboid" ]
 # Volume for game files to avoid having to download a big image at the cost of building the image and downloading the game files
 VOLUME [ "/gameserver/PZServer" ]
 
-# Install steam dependency
-RUN apt-get update && apt-get -y install libsdl2-2.0
 # Install game server from steam
 # RUN steamcmd +force_install_dir /gameserver/PZServer +login anonymous +app_update 380870 validate +quit
 

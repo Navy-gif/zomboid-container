@@ -10,9 +10,9 @@
 INSTDIR="`dirname $0`" ; cd "${INSTDIR}" ; INSTDIR="`pwd`"
 INSTDIR="${INSTDIR}/PZServer"
 
-if [[ "$IMAGE" == "latest-alt" && "$INSTALL" == "true" && ! -f "${INSTDIR}/ProjectZomboid64" ]]; then
-    echo "Installing game"
-    steamcmd +force_install_dir /gameserver/PZServer +login anonymous +app_update 380870 validate +quit
+if [[ "$INSTALL" == "true" ]]; then
+    echo "Installing or updating game"
+    steamcmd +force_install_dir /gameserver/PZServer +login anonymous +app_update 380870 -beta unstable validate +quit
 fi
 
 cp ProjectZomboid64.json PZServer/
