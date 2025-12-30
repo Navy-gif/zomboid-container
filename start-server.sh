@@ -7,7 +7,7 @@
 #
 ############
 
-INSTDIR="`dirname $0`" ; cd "${INSTDIR}" ; INSTDIR="`pwd`"
+INSTDIR="$(dirname "$0")" ; cd "${INSTDIR}" || exit ; INSTDIR="$(pwd)"
 INSTDIR="${INSTDIR}/PZServer"
 
 if [[ "$INSTALL" == "true" ]]; then
@@ -16,7 +16,7 @@ if [[ "$INSTALL" == "true" ]]; then
 fi
 
 cp ProjectZomboid64.json PZServer/
-cd PZServer
+cd PZServer || exit
 
 if "${INSTDIR}/jre64/bin/java" -version > /dev/null 2>&1; then
         echo "64-bit java detected"
@@ -24,7 +24,7 @@ if "${INSTDIR}/jre64/bin/java" -version > /dev/null 2>&1; then
         export LD_LIBRARY_PATH="${INSTDIR}/linux64:${INSTDIR}/natives:${INSTDIR}:${INSTDIR}/jre64/lib/amd64:${LD_LIBRARY_PATH}"
         JSIG="libjsig.so"
         # I modified the following line slightly to add the arguments, idk how else to pass these two arguments via the environment, tried a few things, this is the only way that worked
-        LD_PRELOAD="${LD_PRELOAD}:${JSIG}" ./ProjectZomboid64 -adminpassword $ADMIN_PASS -servername $SERVER_NAME "$@"
+        LD_PRELOAD="${LD_PRELOAD}:${JSIG}" ./ProjectZomboid64 -adminpassword "$ADMIN_PASS" -servername "$SERVER_NAME" "$@"
 elif "${INSTDIR}/jre/bin/java" -client -version > /dev/null 2>&1; then
         echo "32-bit java detected"
         export PATH="${INSTDIR}/jre/bin:$PATH"

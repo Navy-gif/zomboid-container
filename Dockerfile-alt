@@ -22,7 +22,7 @@ EXPOSE 16261/udp
 # Change these by passing environment variables with -e ADMIN_PASS=12345 -e SERVERNAME="servertest", or set them in portainer if you use that
 ENV ADMIN_PASS=12345
 ENV SERVER_NAME="servertest"
-ENV IMAGE="latest-alt"
+ENV IMAGE="unstable-alt"
 
 # Need to overwrite this from the steamcmd base image
 ENTRYPOINT ["/bin/bash"]
